@@ -20,15 +20,15 @@
         "aarch64-darwin"
       ];
 
+      imports = [
+        treefmt-nix.flakeModule
+      ];
+
       flake = {
         flakeModules = {
           base = ./modules/base.nix;
           rust = ./modules/rust.nix;
         };
-
-        imports = [
-          treefmt-nix.flakeModule
-        ];
 
         templates = {
           rust = {
@@ -38,7 +38,7 @@
         };
       };
 
-      perSystem = { ... }: {
+      perSystem = _: {
         treefmt.config = {
           projectRootFile = "flake.nix";
           programs.nixfmt.enable = true;
